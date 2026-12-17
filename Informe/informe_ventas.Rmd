@@ -1,5 +1,5 @@
 ---
-title: "Análisis de las ventas pizzas ocurridas en todo 2025"
+title: "Análisis de las ventas de pizzas ocurridas en el año 2015"
 author: "Becerra A. Vianney N."
 date: "`r Sys.Date()`"
 output:
@@ -19,29 +19,29 @@ library(reticulate)
 py_require("pandas")
 ```
 
-## 1. **Introducción**
+## **Introducción**
 
-El presente informe presenta un análisis exploratorio y descriptivo de las ventas de pizzas registradas a lo largo de todo el año 2025, a partir del conjunto de datos almacenado en `Data/pizza_sales.csv`. El objetivo principal es identificar los patrones de demanda más relevantes según la categoría y el tamaño de las pizzas, con el fin de resumir qué productos concentran mayor actividad comercial y aportar información útil para la toma de decisiones.
+El presente informe presenta un análisis exploratorio y descriptivo de las ventas de pizzas registradas a lo largo de todo el año 2015, a partir del conjunto de datos almacenado en `Data/pizza_sales.csv`. El objetivo principal es identificar los patrones de demanda más relevantes según la categoría y el tamaño de las pizzas, con el fin de resumir qué productos concentran mayor actividad comercial y aportar información útil para la toma de decisiones.
 
-## 2. **Justificación**
+## **Justificación**
 
 El informe fué creado con el propósito de brindar información valiosa de la data de ventas de pizza selecionada, al mismo tiempo que se utiliza como práctica en GitHub y Vs Code para la creación de nuevos proyectos y la documentación de los mismos a fututo.
 
-## 3. **Objetivo general**
+## **Objetivo general**
 
-Evaluar variables sobre las ventas que se obtuvieron de las pizzas en todo el 2025, con el fin de identificar patrones de demanda útiles para la toma de decisiones estratégicas en el negocio.
+Evaluar variables sobre las ventas que se obtuvieron de las pizzas en todo el 2015, con el fin de identificar patrones de demanda útiles para la toma de decisiones estratégicas en el negocio.
 
-## 4. **Objetivos específicos**
+## **Objetivos específicos**
 
-a) Analizar la distribución de ventas por categorías de pizzas para identificar cuales son las más pedidas.
-b) Identificar el tamaño de pizza más popular entre los clientes.
-c) Extraer las fechas y horas con mayor ingresos y pedidos en el negocio.
+1. Analizar la distribución de ventas por categorías de pizzas para identificar cuales son las más pedidas.
+2. Identificar el tamaño de pizza más popular entre los clientes.
+3. Extraer las fechas y horas con mayor ingresos y pedidos en el negocio.
 
-## 5. **Análisis de resultados**
+## **Análisis de resultados**
 
-a) Categoría de pizzas más vendidas
+* **Categoría de pizzas más vendidas**
 
-A partir de la tabla y el gráfico, se observa que Classic lidera las ventas alcanzando 14,888 unidades vendidas, $220,053.10 en ingresos totales (26.91% del total) y 10,859 órdenes únicas. Le sigue Supreme en ingresos con $208,197.00, mientras que Chicken y Veggie se ubican muy cerca entre sí. En conjunto, la distribución muestra una demanda bastante equilibrada entre las cuatro categorías con una diferencia de apenas 3.23 puntos porcentuales entre la categoría líder (Classic) y la de menor participación en ingresos (Veggie), aunque Classic mantiene una ventaja clara en volumen de pedidos e ingresos acumulados.
+A partir de la tabla y el gráfico, se observa que Classic lidera las ventas alcanzando 14,888 unidades vendidas, $220,053.10 en ingresos totales (26.91% del total). Le sigue Supreme en ingresos con $208,197.00, mientras que Chicken y Veggie se ubican muy cerca entre sí. En conjunto, la distribución muestra una demanda bastante equilibrada entre las cuatro categorías con una diferencia de apenas 3.23 puntos porcentuales entre la categoría líder (Classic) y la de menor participación en ingresos (Veggie), aunque Classic mantiene una ventaja clara en volumen de pedidos e ingresos acumulados.
 
 
 ```{python analisis-cat, echo=FALSE, results='hide'}
@@ -68,7 +68,6 @@ resumen_cat <- datos %>%
   summarise(
     total_unidades = sum(quantity, na.rm = TRUE),
     ingresos_totales = sum(total_price, na.rm = TRUE),
-    ordenes_unicas = n_distinct(order_id),
     .groups = "drop"
   ) %>%
   mutate(
@@ -78,7 +77,7 @@ resumen_cat <- datos %>%
 
 kable(
   resumen_cat,
-  col.names = c("Categoría", "Unidades vendidas", "Ingresos totales", "Órdenes únicas", "% Ingresos"),
+  col.names = c("Categoría", "Unidades vendidas", "Ingresos totales", "% Ingresos"),
   digits = 2,
   caption = "Resumen de ventas por categoría"
 )
@@ -94,9 +93,77 @@ ggplot(resumen_cat, aes(x = reorder(pizza_category, ingresos_totales), y = ingre
   theme_minimal()
 ```
 
-b) Tamaño de pizza más vendido
+* **Tamaño de pizza más vendido**
 
-## 5. **Conclusiones y recomendaciones**
+En cuanto al tamaño de pizza, el tamaño L domina claramente las ventas con 18,956 unidades vendidas, $375,318.70 en ingresos totales (45.89% de participación), concentrando por sí solo casi la mitad de la facturación total, mientras que XL (1.72%, 552 unidades) y XXL (0.12%, 28 unidades) tienen una presencia irrelevante. Esto indica que los clientes prefieren ampliamente las opciones medianas y grandes, siendo el tamaño L el principal motor de ingresos del negocio.
+
+```{r analisis-tamanos, echo=FALSE, results='asis', fig.width=7, fig.height=4}
+archivos <- list.files(
+  path = "..",
+  pattern = "^analisis_medidas\\.R$",
+  recursive = TRUE,
+  full.names = TRUE
+)
+
+if (length(archivos) == 0) {
+  archivos <- list.files(
+    path = ".",
+    pattern = "^analisis_medidas\\.R$",
+    recursive = TRUE,
+    full.names = TRUE
+  )
+}
+
+if (length(archivos) == 0) {
+  stop("No se encontró analisis_medidas.R")
+}
+
+source(archivos[1], local = knit_global())
+```
+
+* **Fechas y horas de mayor actividad**
+
+En cuanto a las horas de mayor actividad, el pico principal se concentra al mediodía entre las 12:00 (6,776 unidades y $111,877.90) y las 13:00 (6,413 unidades y $106,065.70), seguido de un segundo bloque fuerte en la tarde-noche alrededor de las 18:00 (5,417 unidades y $89,296.85) y las 17:00 (5,211 unidades y $86,237.45).
+
+```{r grafico-horas, echo=FALSE, fig.width=7, fig.height=4}
+archivos_tiempo <- list.files(
+  path = "..",
+  pattern = "^Tiempo\\.R$",
+  recursive = TRUE,
+  full.names = TRUE
+)
+
+if (length(archivos_tiempo) == 0) {
+  archivos_tiempo <- list.files(
+    path = ".",
+    pattern = "^Tiempo\\.R$",
+    recursive = TRUE,
+    full.names = TRUE
+  )
+}
+
+if (length(archivos_tiempo) == 0) {
+  stop("No se encontró Tiempo.R")
+}
+
+source(file = archivos_tiempo[1], local = knit_global())
+print(grafico_horas)
+```
+
+Por días de la semana, el viernes lidera tanto en unidades (7,859) como en ingresos ($129,690.90), seguido de cerca por sábado (7,408 unidades y $121,605.10) y jueves (7,387 unidades y $121,650.30), mientras que el domingo registra el menor volumen (6,197 unidades y $102,116.40).
+
+```{r grafico-dias, echo=FALSE, fig.width=7, fig.height=4}
+print(grafico_dias)
+```
+
+Finalmente, entre las fechas con mayor salida de unidades destacan el 26 y 27 de noviembre de 2015 (266 y 264 unidades, con $4,405.95 y $4,422.45) y el 15 de octubre de 2015 (262 unidades y $4,320.20).
+
+```{r grafico-fechas, echo=FALSE, fig.width=7, fig.height=4}
+print(grafico_fechas)
+```
+
+
+## **Conclusiones y recomendaciones**
 
 1. **Conclusión principal:** Resume el patrón más importante encontrado en las ventas.
 2. **Recomendación práctica:** Indica qué decisión sugerirías con base en esos datos (por ejemplo, stock, promociones o enfoque de menú).
