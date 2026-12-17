@@ -10,7 +10,6 @@ resumen_categoria = (
     .agg(
         total_unidades=("quantity", "sum"),
         ingresos_totales=("total_price", "sum"),
-        ordenes_unicas=("order_id", "nunique"),
     )
     .sort_values(by="ingresos_totales", ascending=False)
 )
