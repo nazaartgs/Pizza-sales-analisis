@@ -3,7 +3,7 @@
 Proyecto de análisis exploratorio y descriptivo de las ventas de pizzas registradas durante el año 2015, desarrollado con R, R Markdown y versionado con GitHub.
 
 ## Informe final
-* https://nazaartgs.github.io/Pizza-sales-analisis/Informe/informe_ventas.html
+* Ver informe en el navegador (https://nazaartgs.github.io/Pizza-sales-analisis/Informe/informe_ventas.html)
 * [Ver informe en HTML (`Informe/informe_ventas.html`)](Informe/informe_ventas.html)
 * [Ver código fuente en R Markdown (`Informe/informe_ventas.Rmd`)](Informe/informe_ventas.Rmd)
 
