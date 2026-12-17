@@ -13,24 +13,30 @@ output:
 knitr::opts_chunk$set(echo = FALSE, warning = FALSE, message = FALSE)
 ```
 
-## 1. Introducción y objetivo
+## 1. Introducción
 
-Este informe resume los principales hallazgos del análisis de ventas de pizzas a partir del conjunto de datos del proyecto (`Data/pizza_sales.csv`), complementando el script de análisis en Python (`scripts_python/analisis_categorias.py`) y los scripts de apoyo en R.
+El presente informe presenta un análisis exploratorio y descriptivo de las ventas de pizzas registradas a lo largo de todo el año 2025, a partir del conjunto de datos almacenado en `Data/pizza_sales.csv`. El objetivo principal es identificar los patrones de demanda más relevantes según la categoría y el tamaño de las pizzas, con el fin de resumir qué productos concentran mayor actividad comercial y aportar información útil para la toma de decisiones.
 
-## 2. Metodología y organización del proyecto
+## 2. Justificación
 
-* **Datos de entrada:** Registro de pedidos, categorías, tamaños y precios de pizzas.
-* **Análisis por categoría:** Procesamiento en Python mediante `scripts_python/analisis_categorias.py`.
-* **Documentación del reporte:** Redacción y compilación en R Markdown (`Informe/informe_ventas.Rmd`) desde VS Code.
+El informe fué creado con el propósito de brindar información valiosa de la data de ventas de pizza selecionada, al mismo tiempo que se utiliza como práctica en GitHub y Vs Code para la creación de nuevos proyectos y la documentación de los mismos a fututo.
 
-## 3. Hallazgos principales
+## 2. Objetivo general
 
-### Desempeño por categoría y tamaño
+Evaluar variables sobre las ventas que se obtuvieron de las pizzas en todo el 2025, con el fin de identificar patrones de demanda útiles para la toma de decisiones estratégicas en el negocio.
 
-Completa aquí tus resultados clave del análisis (por ejemplo, el comportamiento de las pizzas de pollo y el tamaño grande `L`, junto con las demás categorías y tamaños):
+## 3. Objetivos específicos
 
-* **Categorías:** Escribe aquí qué categoría destacó y cómo se comparan las demás.
-* **Tamaños:** Escribe aquí qué tamaño tuvo mayor demanda o ingresos y qué diferencias observaste.
+1. Analizar la distribución de ventas por categorías de pizzas para identificar cuales son las más pedidas.
+2. Identificar el tamaño de pizza más popular entre los clientes.
+3. Extraer las fechas y horas con mayor ingresos y pedidos en el negocio.
+
+## 3. Análisis de resultados
+
+
+
+
+
 
 ```{r ejemplo-resumen}
 
