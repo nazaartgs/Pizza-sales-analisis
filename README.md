@@ -1,6 +1,6 @@
-# Análisis de ventas de pizzas (2015)
+# Análisis de las ventas de pizzas ocurridas en el año 2015
 
-Proyecto de análisis exploratorio y descriptivo de las ventas de pizzas registradas durante el año 2015, desarrollado con R, R Markdown y versionado con GitHub.
+El presente informe presenta un análisis exploratorio y descriptivo de las ventas de pizzas registradas a lo largo de todo el año 2015, a partir del conjunto de datos almacenado en `Data/pizza_sales.csv`. El objetivo principal es identificar los patrones de demanda más relevantes según la categoría y el tamaño de las pizzas, con el fin de resumir qué productos concentran mayor actividad comercial y aportar información útil para la toma de decisiones.
 
 ## Informe final
 * Ver informe en el navegador (https://nazaartgs.github.io/Pizza-sales-analisis/Informe/informe_ventas.html)
@@ -8,14 +8,18 @@ Proyecto de análisis exploratorio y descriptivo de las ventas de pizzas registr
 * [Ver código fuente en R Markdown (`Informe/informe_ventas.Rmd`)](Informe/informe_ventas.Rmd)
 
 ## Estructura del proyecto
-* `Data/`: conjunto de datos original y datos limpios utilizados para el análisis.
-* `Informe/`: documento principal en R Markdown (`informe_ventas.Rmd`) y su versión renderizada (`informe_ventas.html`).
-* `scripts/`: scripts en R de limpieza y análisis (incluyendo medidas y variables de tiempo).
-* `scripts_python/`: scripts complementarios en Python (como el análisis por categorías).
-* `project.Rproj`: archivo de proyecto de RStudio / Posit.
+* `Data`: Conjunto de datos original y datos limpios utilizados para el análisis.
+* `Informe`: Documento principal en R Markdown (`informe_ventas.Rmd`) y su versión renderizada (`informe_ventas.html`).
+* `scripts`: Scripts en R de limpieza y análisis.
+* `scripts_python`: Script complementario en Python.
+* `project.Rproj`: Archivo de proyecto de RStudio / Posit.
 
-## Objetivos cubiertos
-* **Objetivo general:** Evaluar variables de las ventas de pizzas de 2015 para identificar patrones de demanda útiles en la toma de decisiones.
-* **Categorías:** Comparativa de unidades vendidas e ingresos entre categorías.
-* **Medidas / tamaños:** Identificación de los tamaños con mayor participación en las ventas.
-* **Tiempo:** Análisis de actividad por horas del día, días de la semana y fechas con mayor movimiento.
+## Objetivo general
+
+Evaluar variables sobre las ventas que se obtuvieron de las pizzas en todo el 2015, con el fin de identificar patrones de demanda útiles para la toma de decisiones estratégicas en el negocio.
+
+## **Objetivos específicos**
+
+1. Analizar la distribución de ventas por categorías de pizzas para identificar cuales son las más pedidas.
+2. Identificar el tamaño de pizza más popular entre los clientes.
+3. Extraer las fechas y horas con mayor ingresos y pedidos en el negocio.
