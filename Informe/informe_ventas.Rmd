@@ -10,44 +10,93 @@ output:
 ---
 
 ```{r setup, include=FALSE}
-knitr::opts_chunk$set(echo = FALSE, warning = FALSE, message = FALSE)
+knitr::opts_chunk$set(echo = TRUE, warning = FALSE, message = FALSE)
+knitr::opts_knit$set(root.dir = "..")
+library(dplyr)
+library(ggplot2)
+library(knitr)
+library(reticulate)
+py_require("pandas")
 ```
 
-## 1. Introducción
+## 1. **Introducción**
 
 El presente informe presenta un análisis exploratorio y descriptivo de las ventas de pizzas registradas a lo largo de todo el año 2025, a partir del conjunto de datos almacenado en `Data/pizza_sales.csv`. El objetivo principal es identificar los patrones de demanda más relevantes según la categoría y el tamaño de las pizzas, con el fin de resumir qué productos concentran mayor actividad comercial y aportar información útil para la toma de decisiones.
 
-## 2. Justificación
+## 2. **Justificación**
 
 El informe fué creado con el propósito de brindar información valiosa de la data de ventas de pizza selecionada, al mismo tiempo que se utiliza como práctica en GitHub y Vs Code para la creación de nuevos proyectos y la documentación de los mismos a fututo.
 
-## 2. Objetivo general
+## 3. **Objetivo general**
 
 Evaluar variables sobre las ventas que se obtuvieron de las pizzas en todo el 2025, con el fin de identificar patrones de demanda útiles para la toma de decisiones estratégicas en el negocio.
 
-## 3. Objetivos específicos
+## 4. **Objetivos específicos**
 
-1. Analizar la distribución de ventas por categorías de pizzas para identificar cuales son las más pedidas.
-2. Identificar el tamaño de pizza más popular entre los clientes.
-3. Extraer las fechas y horas con mayor ingresos y pedidos en el negocio.
+a) Analizar la distribución de ventas por categorías de pizzas para identificar cuales son las más pedidas.
+b) Identificar el tamaño de pizza más popular entre los clientes.
+c) Extraer las fechas y horas con mayor ingresos y pedidos en el negocio.
 
-## 3. Análisis de resultados
+## 5. **Análisis de resultados**
+
+a) Categoría de pizzas más vendidas
+
+A partir de la tabla y el gráfico, se observa que Classic lidera las ventas alcanzando 14,888 unidades vendidas, $220,053.10 en ingresos totales (26.91% del total) y 10,859 órdenes únicas. Le sigue Supreme en ingresos con $208,197.00, mientras que Chicken y Veggie se ubican muy cerca entre sí. En conjunto, la distribución muestra una demanda bastante equilibrada entre las cuatro categorías con una diferencia de apenas 3.23 puntos porcentuales entre la categoría líder (Classic) y la de menor participación en ingresos (Veggie), aunque Classic mantiene una ventaja clara en volumen de pedidos e ingresos acumulados.
 
 
+```{python analisis-cat, echo=FALSE, results='hide'}
+import os
+import runpy
 
+base_dir = os.getcwd()
+if os.path.basename(base_dir).lower() == "informe":
+    project_dir = os.path.dirname(base_dir)
+else:
+    project_dir = base_dir
 
-
-
-```{r ejemplo-resumen}
-
-resumen_ejemplo <- data.frame(
-  Aspecto = c("Categoría destacada", "Tamaño destacado", "Siguiente paso"),
-  Detalle = c("Completar dato exacto", "Completar dato exacto", "Validar cifras finales")
-)
-knitr::kable(resumen_ejemplo, caption = "Tabla resumen de hallazgos")
+os.chdir(project_dir)
+script_path = os.path.join(project_dir, "scripts_python", "analisis_categorias.py")
+runpy.run_path(script_path)
 ```
 
-## 4. Conclusiones y recomendaciones
+
+```{r tabla-grafico-categorias, echo=FALSE, fig.width=7, fig.height=4}
+datos <- read.csv("Data/ventas_pizza_limpia.csv")
+
+resumen_cat <- datos %>%
+  group_by(pizza_category) %>%
+  summarise(
+    total_unidades = sum(quantity, na.rm = TRUE),
+    ingresos_totales = sum(total_price, na.rm = TRUE),
+    ordenes_unicas = n_distinct(order_id),
+    .groups = "drop"
+  ) %>%
+  mutate(
+    porcentaje_ingresos = round(ingresos_totales / sum(ingresos_totales) * 100, 2)
+  ) %>%
+  arrange(desc(ingresos_totales))
+
+kable(
+  resumen_cat,
+  col.names = c("Categoría", "Unidades vendidas", "Ingresos totales", "Órdenes únicas", "% Ingresos"),
+  digits = 2,
+  caption = "Resumen de ventas por categoría"
+)
+
+ggplot(resumen_cat, aes(x = reorder(pizza_category, ingresos_totales), y = ingresos_totales)) +
+  geom_col(fill = "#2c3e50") +
+  coord_flip() +
+  labs(
+    title = "Ingresos totales por categoría de pizza",
+    x = "Categoría",
+    y = "Ingresos totales"
+  ) +
+  theme_minimal()
+```
+
+b) Tamaño de pizza más vendido
+
+## 5. **Conclusiones y recomendaciones**
 
 1. **Conclusión principal:** Resume el patrón más importante encontrado en las ventas.
 2. **Recomendación práctica:** Indica qué decisión sugerirías con base en esos datos (por ejemplo, stock, promociones o enfoque de menú).
