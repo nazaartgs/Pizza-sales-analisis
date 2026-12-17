@@ -17,7 +17,6 @@ resumen_tam <- datos |>
   dplyr::summarise(
     total_unidades = sum(quantity, na.rm = TRUE),
     ingresos_totales = sum(total_price, na.rm = TRUE),
-    ordenes_unicas = dplyr::n_distinct(order_id),
     .groups = "drop"
   ) |>
   dplyr::mutate(
@@ -28,7 +27,7 @@ resumen_tam <- datos |>
 print(
   knitr::kable(
     resumen_tam,
-    col.names = c("Tamaño", "Unidades vendidas", "Ingresos totales", "Órdenes únicas", "% Ingresos"),
+    col.names = c("Tamaño", "Unidades vendidas", "Ingresos totales", "% Ingresos"),
     digits = 2,
     caption = "Resumen de ventas por tamaño de pizza"
   )
