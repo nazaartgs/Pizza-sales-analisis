@@ -1,0 +1,47 @@
+---
+title: "Análisis de las ventas pizzas ocurridas en todo 2025"
+author: "Becerra A. Vianney N."
+date: "`r Sys.Date()`"
+output:
+  html_document:
+    toc: true
+    toc_float: true
+    theme: flatly
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = FALSE, warning = FALSE, message = FALSE)
+```
+
+## 1. Introducción y objetivo
+
+Este informe resume los principales hallazgos del análisis de ventas de pizzas a partir del conjunto de datos del proyecto (`Data/pizza_sales.csv`), complementando el script de análisis en Python (`scripts_python/analisis_categorias.py`) y los scripts de apoyo en R.
+
+## 2. Metodología y organización del proyecto
+
+* **Datos de entrada:** Registro de pedidos, categorías, tamaños y precios de pizzas.
+* **Análisis por categoría:** Procesamiento en Python mediante `scripts_python/analisis_categorias.py`.
+* **Documentación del reporte:** Redacción y compilación en R Markdown (`Informe/informe_ventas.Rmd`) desde VS Code.
+
+## 3. Hallazgos principales
+
+### Desempeño por categoría y tamaño
+
+Completa aquí tus resultados clave del análisis (por ejemplo, el comportamiento de las pizzas de pollo y el tamaño grande `L`, junto con las demás categorías y tamaños):
+
+* **Categorías:** Escribe aquí qué categoría destacó y cómo se comparan las demás.
+* **Tamaños:** Escribe aquí qué tamaño tuvo mayor demanda o ingresos y qué diferencias observaste.
+
+```{r ejemplo-resumen}
+
+resumen_ejemplo <- data.frame(
+  Aspecto = c("Categoría destacada", "Tamaño destacado", "Siguiente paso"),
+  Detalle = c("Completar dato exacto", "Completar dato exacto", "Validar cifras finales")
+)
+knitr::kable(resumen_ejemplo, caption = "Tabla resumen de hallazgos")
+```
+
+## 4. Conclusiones y recomendaciones
+
+1. **Conclusión principal:** Resume el patrón más importante encontrado en las ventas.
+2. **Recomendación práctica:** Indica qué decisión sugerirías con base en esos datos (por ejemplo, stock, promociones o enfoque de menú).
