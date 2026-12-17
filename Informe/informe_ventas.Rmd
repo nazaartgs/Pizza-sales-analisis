@@ -150,13 +150,13 @@ source(file = archivos_tiempo[1], local = knit_global())
 print(grafico_horas)
 ```
 
-Por días de la semana, el viernes lidera tanto en unidades (7,859) como en ingresos ($129,690.90), seguido de cerca por sábado (7,408 unidades y $121,605.10) y jueves (7,387 unidades y $121,650.30), mientras que el domingo registra el menor volumen (6,197 unidades y $102,116.40).
+Por días de la semana, el viernes lidera tanto en unidades (7,859) como en ingresos ($129,690.90), seguido de cerca por sábado y jueves, mientras que el domingo registra el menor volumen (6,197 unidades y $102,116.40 de ingresos).
 
 ```{r grafico-dias, echo=FALSE, fig.width=7, fig.height=4}
 print(grafico_dias)
 ```
 
-Finalmente, entre las fechas con mayor salida de unidades destacan el 26 y 27 de noviembre de 2015 (266 y 264 unidades, con $4,405.95 y $4,422.45) y el 15 de octubre de 2015 (262 unidades y $4,320.20).
+Finalmente, entre las fechas con mayor salida de unidades destacan el 26 y 27 de noviembre de 2015 (266 y 264 unidades, con $4,405.95 y $4,422.45 de ingresos) y el 15 de octubre de 2015 (262 unidades y $4,320.20).
 
 ```{r grafico-fechas, echo=FALSE, fig.width=7, fig.height=4}
 print(grafico_fechas)
@@ -165,5 +165,4 @@ print(grafico_fechas)
 
 ## **Conclusiones y recomendaciones**
 
-1. **Conclusión principal:** Resume el patrón más importante encontrado en las ventas.
-2. **Recomendación práctica:** Indica qué decisión sugerirías con base en esos datos (por ejemplo, stock, promociones o enfoque de menú).
+El análisis integral de las ventas de 2015 evidencia que el desempeño comercial del negocio no depende de un único factor aislado, sino de la coincidencia entre una oferta equilibrada y momentos de alta concentración de demanda. Por un lado, la estabilidad entre las distintas líneas de pizzas convive con una marcada preferencia por porciones de mayor tamaño, lo que sugiere que las compras suelen responder a consumos compartidos o comidas completas más que a pedidos individuales dispersos. Por otro lado, la actividad se organiza en ciclos predecibles a lo largo del día y de la semana, reforzados por picos puntuales en fechas específicas que impulsan el volumen de los pedidos y ganancias fuera de lo habitual. En términos del objetivo general, estos patrones demuestran que el negocio cuenta con una base sólida y predecible, ideal para respaldar decisiones operativas y comerciales sin depender de la improvisación.
